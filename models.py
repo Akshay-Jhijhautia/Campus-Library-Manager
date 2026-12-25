@@ -14,13 +14,14 @@ class LibraryItem(ABC):
         return self.__available
 
     def mark_borrowed(self):
-        pass  # TODO: Set __available to False.
+        self.__available = False
 
     def mark_returned(self):
-        pass  # TODO: Set __available to True.
+        self.__available = True
 
     @abstractmethod
     def late_fee(self, days_late):
+        """Calculate the late fee using the concrete item's rate."""
         pass
 
 
