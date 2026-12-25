@@ -81,15 +81,25 @@ class Member:
         self.__borrowed = []
 
     def borrow(self, item):
-        # TODO: Raise ValueError if the item is unavailable.
-        # TODO: Raise ValueError if the borrowing limit is reached.
-        # TODO: Mark the item borrowed and add it to the list.
-        pass
+        if not item.is_available():
+            raise ValueError(f"{item.title} is already borrowed.")
+        if len(self.__borrowed) >= self.max_items:
+            raise ValueError(
+                f"{self.name} has reached the borrowing limit "
+                f"of {self.max_items}."
+            )
+
+        item.mark_borrowed()
+        self.__borrowed.append(item)
 
     def return_item(self, item, days_late=0):
-        # TODO: Raise ValueError if the member did not borrow the item.
-        # TODO: Mark the item returned, remove it, and return the fee.
-        pass
+        if item not in self.__borrowed:
+            raise ValueError(f"{self.name} did not borrow {item.title}.")
+
+        fee = item.late_fee(days_late)
+        item.mark_returned()
+        self.__borrowed.remove(item)
+        return fee
 
     def borrowed_titles(self):
         return [item.title for item in self.__borrowed]
