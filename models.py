@@ -39,8 +39,38 @@ class Book(LibraryItem):
         return f"Book: {self.title} by {self.author} (ID {self.item_id})"
 
 
-# TODO: Add Magazine with a rate of 1 and an issue_number field.
-# TODO: Add DVD with a rate of 5 and a duration_minutes field.
+class Magazine(LibraryItem):
+    DAILY_RATE = 1
+
+    def __init__(self, title, item_id, issue_number):
+        super().__init__(title, item_id)
+        self.issue_number = issue_number
+
+    def late_fee(self, days_late):
+        return days_late * self.DAILY_RATE
+
+    def describe(self):
+        return (
+            f"Magazine: {self.title}, issue {self.issue_number} "
+            f"(ID {self.item_id})"
+        )
+
+
+class DVD(LibraryItem):
+    DAILY_RATE = 5
+
+    def __init__(self, title, item_id, duration_minutes):
+        super().__init__(title, item_id)
+        self.duration_minutes = duration_minutes
+
+    def late_fee(self, days_late):
+        return days_late * self.DAILY_RATE
+
+    def describe(self):
+        return (
+            f"DVD: {self.title}, {self.duration_minutes} minutes "
+            f"(ID {self.item_id})"
+        )
 
 
 class Member:
