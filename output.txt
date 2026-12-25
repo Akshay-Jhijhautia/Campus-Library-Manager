@@ -1,0 +1,16 @@
+Alice borrowed: Book: Python 101 by A. Rao (ID 1)
+Could not borrow: Python 101 is already borrowed.
+Bob borrowed: Magazine: Campus Science, issue 12 (ID 2)
+Could not borrow: Bob has reached the borrowing limit of 1.
+Could not return: Bob did not borrow Python 101.
+Alice's borrowed titles: Python 101
+Bob's borrowed titles: Campus Science
+Book available before return: False
+Alice returned Python 101. Late fee: Rs 6
+Book available after return: True
+Book: Python 101 by A. Rao (ID 1) -> late fee for 3 days: Rs 6
+Magazine: Campus Science, issue 12 (ID 2) -> late fee for 3 days: Rs 3
+DVD: Campus History, 90 minutes (ID 3) -> late fee for 3 days: Rs 15
+Total items created: 3
+AttributeError: __available is private. Use is_available().
+Book availability via is_available(): True
